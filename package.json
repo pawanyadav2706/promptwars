@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node .\\node_modules\\vite\\bin\\vite.js --host 127.0.0.1",
     "start": "vite",
     "server": "node server/server.js",
     "start:server": "node --env-file=.env server/server.js",
