@@ -383,6 +383,6 @@ const server = createServer((request, response) => {
 })
 
 server.listen(port, async () => {
-  console.log(`AI Safety Route API running at http://localhost:${port}`)
+  console.log(`AI Safety Route API running at https://promptwars-qfa8.onrender.com`)
   await connectMongoDB()
 })

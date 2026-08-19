@@ -1,20 +1,15 @@
-async function request(path, options) {
-  const response = await fetch(path, options)
-  const payload = await response.json()
-  if (!response.ok) throw new Error(payload.error || 'Location API request failed')
-  return payload
-}
+import { requestJson } from './apiClient'
 
 export function getLiveLocation(trackerId) {
-  return request(`/api/location/live?trackerId=${encodeURIComponent(trackerId)}`)
+  return requestJson(`/api/location/live?trackerId=${encodeURIComponent(trackerId)}`, undefined, 'Location API request failed')
 }
 
 export function sendLocationPoint(payload) {
-  return request('/api/location/track', {
+  return requestJson('/api/location/track', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
-  })
+  }, 'Location API request failed')
 }
 
 export async function reverseGeocode(lat, lng) {
