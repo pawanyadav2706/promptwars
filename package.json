@@ -5,12 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "vite",
+    "server": "node --env-file=.env server/server.js",
+    "start:server": "node --env-file=.env server/server.js",
+    "seed": "node --env-file=.env server/seed.js",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "mongodb": "^6.21.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.2",

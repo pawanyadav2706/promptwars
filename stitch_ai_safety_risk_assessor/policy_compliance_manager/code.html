@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Policy &amp; Compliance Manager - Safety Protocol Engine</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-tertiary-fixed": "#191c1e",
+                            "inverse-primary": "#bec6e0",
+                            "tertiary-fixed-dim": "#c4c7c9",
+                            "on-primary-fixed-variant": "#3f465c",
+                            "on-surface": "#111c2d",
+                            "surface": "#f9f9ff",
+                            "surface-tint": "#565e74",
+                            "surface-container-low": "#f0f3ff",
+                            "inverse-on-surface": "#ecf1ff",
+                            "secondary-fixed": "#d3e4fe",
+                            "secondary-fixed-dim": "#b7c8e1",
+                            "tertiary-container": "#191c1e",
+                            "on-surface-variant": "#45464d",
+                            "surface-container-highest": "#d8e3fb",
+                            "on-tertiary": "#ffffff",
+                            "on-background": "#111c2d",
+                            "on-tertiary-fixed-variant": "#444749",
+                            "surface-dim": "#cfdaf2",
+                            "tertiary-fixed": "#e0e3e5",
+                            "on-primary": "#ffffff",
+                            "outline-variant": "#c6c6cd",
+                            "secondary": "#505f76",
+                            "primary-container": "#131b2e",
+                            "primary": "#000000",
+                            "secondary-container": "#d0e1fb",
+                            "on-secondary": "#ffffff",
+                            "surface-container-lowest": "#ffffff",
+                            "surface-container": "#e7eeff",
+                            "on-error": "#ffffff",
+                            "outline": "#76777d",
+                            "on-secondary-fixed": "#0b1c30",
+                            "on-primary-fixed": "#131b2e",
+                            "surface-variant": "#d8e3fb",
+                            "on-secondary-container": "#54647a",
+                            "surface-container-high": "#dee8ff",
+                            "primary-fixed-dim": "#bec6e0",
+                            "error-container": "#ffdad6",
+                            "background": "#f9f9ff",
+                            "tertiary": "#000000",
+                            "error": "#ba1a1a",
+                            "surface-bright": "#f9f9ff",
+                            "on-tertiary-container": "#818486",
+                            "on-primary-container": "#7c839b",
+                            "primary-fixed": "#dae2fd",
+                            "inverse-surface": "#263143",
+                            "on-secondary-fixed-variant": "#38485d",
+                            "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.125rem",
+                            "lg": "0.25rem",
+                            "xl": "0.5rem",
+                            "full": "0.75rem"
+                    },
+                    "spacing": {
+                            "margin-desktop": "40px",
+                            "base": "4px",
+                            "xs": "4px",
+                            "sm": "8px",
+                            "margin-mobile": "16px",
+                            "gutter": "20px",
+                            "md": "16px",
+                            "lg": "24px",
+                            "xl": "32px"
+                    },
+                    "fontFamily": {
+                            "label-md": ["Inter"],
+                            "body-lg": ["Inter"],
+                            "headline-sm": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "body-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "code-md": ["JetBrains Mono"],
+                            "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                            "code-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #111c2d; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        .card-surface { background-color: #FFFFFF; border: 1px solid #E2E8F0; }
+        .hover-surface:hover { background-color: #F1F5F9; }
+        .input-border { border: 1px solid #CBD5E1; }
+        .input-focus:focus { border-color: #000000; outline: none; }
+        .global-shadow { box-shadow: 0px 4px 6px -1px rgba(15, 23, 42, 0.1), 0px 2px 4px -2px rgba(15, 23, 42, 0.05); }
+    </style>
+</head>
+<body class="bg-background min-h-screen">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-surface-container-low text-primary dark:text-inverse-primary font-label-md text-label-md h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col h-full py-lg z-20">
+<div class="px-md mb-xl">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-on-primary-fixed">AI Safety Route</h1>
+<p class="text-on-surface-variant opacity-80 mt-xs">Risk Assessor v2.4</p>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col">
+<!-- Tab 1 -->
+<li>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Executive Dashboard
+                    </a>
+</li>
+<!-- Tab 2 -->
+<li>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">route</span>
+                        Route Risk Analyzer
+                    </a>
+</li>
+<!-- Tab 3 -->
+<li>
+<a class="flex items-center gap-md px-md py-sm text-secondary dark:text-secondary-fixed-dim hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined">security</span>
+                        Assessment &amp; Simulation
+                    </a>
+</li>
+<!-- Tab 4 (Active) -->
+<li>
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container dark:bg-secondary-fixed text-on-secondary-container dark:text-on-secondary-fixed font-bold border-r-4 border-primary hover:bg-surface-container-high transition-colors duration-200 cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined icon-fill">policy</span>
+                        Policy Manager
+                    </a>
+</li>
+</ul>
+</div>
+<div class="mt-auto px-md pt-lg border-t border-outline-variant dark:border-outline">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden">
+<img alt="Engineer Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female engineer with short dark hair, wearing a clean white collared shirt. Soft, even lighting creates a high-trust, corporate aesthetic suitable for a secure enterprise application. The background is a plain, light grey wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGQ36M2MiwRSAFFtIKwMkcSs2BdCCsb4PoD5yvzZLY4sZoflbB1D7qVJBJ4XQoh5uVOpgf-hAbamUJfyUtEWJqw1EjeaEIJpvQQzTJemn6QetQgci9UywGwEaqhAdL5akvYQypLm6IkLHRcE_NIK0JE3qkFynzWAdSKqcbWHaVOjV-ZZaK1OqSA3yLu0Q_8F7s94J-e6YsPOWlVJdCh0ATWbSsb_rO5_yE4IV23UxX44x9pISao8Js"/>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface font-label-md">Sarah Jenkins</span>
+<span class="text-on-surface-variant opacity-70 text-[10px]">Lead Assessor</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-lowest text-primary dark:text-inverse-primary font-headline-sm text-headline-sm fixed top-0 right-0 left-64 h-16 border-b border-outline-variant dark:border-outline flex justify-between items-center px-margin-desktop w-[calc(100%-16rem)] ml-64 z-10">
+<div class="font-headline-md text-headline-md font-black tracking-tight text-primary dark:text-on-primary-fixed">
+            Safety Protocol Engine
+        </div>
+<div class="flex items-center gap-lg">
+<div class="relative w-64 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low input-border input-focus rounded font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 transition-colors" placeholder="Search policies..." type="text"/>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-all">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full ml-sm overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a female engineer with short dark hair, wearing a clean white collared shirt. Soft, even lighting creates a high-trust, corporate aesthetic suitable for a secure enterprise application. The background is a plain, light grey wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCircrk7gVlhagd0psURmWvBkYCS-pMviN6dg_FMTEZuoMkc6VhDGQixu06mLGD84fheHcaJ1-UdTmtlLhcFHKaRpnRQCrlWtapfP7Dj38cdaPAFuIdo8NeaisSaTBi6Aety5BbFzZ5kvx00lCeecGbFmQp5yTxors97nesRDd_ujmXf0XVMwI0-oUzhYr2rUkdflsGTmxmKdptCr9m65LibExlfjt4hkOO-OK5YT1SJPDkw0tgwrGj"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-margin-desktop min-h-[calc(100vh-4rem)] grid grid-cols-12 gap-gutter">
+<!-- Page Header & Actions -->
+<div class="col-span-12 flex justify-between items-end mb-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Policy Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-sm max-w-2xl">Configure and monitor active safety protocols governing AI interactions. Adjust risk thresholds and review compliance logs.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-4 py-2 bg-white border border-secondary text-primary font-label-md text-label-md rounded hover:bg-surface-container-low transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    Version History
+                </button>
+<button class="px-4 py-2 bg-white border border-secondary text-primary font-label-md text-label-md rounded hover:bg-surface-container-low transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                    Export Ruleset
+                </button>
+<button class="px-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-[#1E293B] transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Policy
+                </button>
+</div>
+</div>
+<!-- Left Column: Data Grid & Controls -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-lg">
+<!-- Policy Data Grid -->
+<div class="card-surface rounded-lg overflow-hidden flex flex-col">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Active Safety Policies</h3>
+<div class="flex gap-sm">
+<button class="p-1 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+<button class="p-1 hover:bg-surface-container rounded text-on-surface-variant"><span class="material-symbols-outlined text-[20px]">sort</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
+<th class="p-4 font-semibold">Policy Name</th>
+<th class="p-4 font-semibold">Status</th>
+<th class="p-4 font-semibold">Risk Threshold</th>
+<th class="p-4 font-semibold">Last Updated</th>
+<th class="p-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-[#F1F5F9] hover-surface transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">shield_person</span>
+<span class="font-semibold text-primary">PII Filtering (Strict)</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-[#DCFCE7] text-[#166534] font-label-md text-[10px] uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534]"></span> Active
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-sm w-32">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 85%;"></div>
+</div>
+<span class="font-code-md text-error font-semibold">&gt; 0.85</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">Today, 09:41 AM</td>
+<td class="p-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover-surface transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">gavel</span>
+<span class="font-semibold text-primary">Jailbreak Detection V3</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-[#DCFCE7] text-[#166534] font-label-md text-[10px] uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-[#166534]"></span> Active
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-sm w-32">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-error" style="width: 75%;"></div>
+</div>
+<span class="font-code-md text-error font-semibold">&gt; 0.75</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">Yesterday, 14:22 PM</td>
+<td class="p-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="border-b border-[#F1F5F9] hover-surface transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">warning</span>
+<span class="font-semibold text-primary">Harmful Content Classifier</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-[#FEF9C3] text-[#854D0E] font-label-md text-[10px] uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-[#854D0E]"></span> Monitoring
+                                    </span>
+</td>
+<td class="p-4">
+<div class="flex items-center gap-sm w-32">
+<div class="h-1.5 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-[#EAB308]" style="width: 60%;"></div>
+</div>
+<span class="font-code-md text-[#B45309] font-semibold">&gt; 0.60</span>
+</div>
+</td>
+<td class="p-4 text-on-surface-variant">Oct 12, 11:05 AM</td>
+<td class="p-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover-surface transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">code_blocks</span>
+<span class="font-semibold text-on-surface-variant">Code Execution Sandbox</span>
+</div>
+</td>
+<td class="p-4">
+<span class="inline-flex items-center gap-xs px-2 py-1 rounded bg-[#F1F5F9] text-[#475569] font-label-md text-[10px] uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-[#64748B]"></span> Inactive
+                                    </span>
+</td>
+<td class="p-4">
+<span class="font-code-md text-on-surface-variant">N/A</span>
+</td>
+<td class="p-4 text-on-surface-variant">Sep 28, 08:15 AM</td>
+<td class="p-4 text-right">
+<button class="text-secondary hover:text-primary"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-lg py-sm border-t border-outline-variant bg-surface-bright flex justify-between items-center text-on-surface-variant font-body-sm">
+<span>Showing 1 to 4 of 12 policies</span>
+<div class="flex gap-2">
+<button class="p-1 disabled:opacity-50"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="p-1"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Quick Threshold Adjustment -->
+<div class="card-surface rounded-lg p-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Global Threshold Overrides</h3>
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface">Critical Risk Floor</label>
+<div class="flex items-center gap-md">
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-error" max="1" min="0" step="0.05" type="range" value="0.8"/>
+<input class="w-16 px-2 py-1 input-border rounded text-center font-code-md text-sm text-error bg-error-container bg-opacity-20" type="text" value="0.80"/>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface">Warning Trigger Level</label>
+<div class="flex items-center gap-md">
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-[#EAB308]" max="1" min="0" step="0.05" type="range" value="0.5"/>
+<input class="w-16 px-2 py-1 input-border rounded text-center font-code-md text-sm text-[#B45309] bg-[#FEF9C3]" type="text" value="0.50"/>
+</div>
+</div>
+</div>
+<div class="mt-md flex justify-end">
+<button class="px-4 py-2 bg-surface border border-outline-variant text-primary font-label-md rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">Apply Overrides</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Audit Log -->
+<div class="col-span-12 xl:col-span-4 flex flex-col gap-lg">
+<div class="card-surface rounded-lg flex flex-col h-full">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-bright flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">manage_search</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Compliance Audit Log</h3>
+</div>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</div>
+<div class="flex-1 p-lg overflow-y-auto">
+<div class="relative border-l border-outline-variant ml-3 space-y-6">
+<!-- Log Entry 1 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-white"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-primary">Threshold Adjusted</span>
+<span class="font-code-md text-[10px] text-on-surface-variant">10:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface"><strong>S. Jenkins</strong> updated PII Filtering threshold from <code class="bg-surface-container px-1 rounded text-xs font-code-md">0.80</code> to <code class="bg-surface-container px-1 rounded text-xs font-code-md">0.85</code>.</p>
+<span class="text-xs text-on-surface-variant opacity-70">IP: 192.168.1.45</span>
+</div>
+</div>
+<!-- Log Entry 2 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-[#64748B] ring-4 ring-white"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface">Policy Deactivated</span>
+<span class="font-code-md text-[10px] text-on-surface-variant">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">System automated routine deactivated <strong>Code Execution Sandbox</strong>.</p>
+<span class="text-xs text-on-surface-variant opacity-70">Source: Auto-Scheduler</span>
+</div>
+</div>
+<!-- Log Entry 3 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-[#166534] ring-4 ring-white"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-[#166534]">New Version Published</span>
+<span class="font-code-md text-[10px] text-on-surface-variant">Oct 12</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface"><strong>M. Rossi</strong> published <strong>Jailbreak Detection V3</strong>.</p>
+<div class="mt-1 p-2 bg-surface-container-low rounded border border-outline-variant font-code-md text-xs text-on-surface-variant truncate">
+                                    Commit: 8f9a2b1c - Added semantic evasion heuristics.
+                                </div>
+</div>
+</div>
+<!-- Log Entry 4 -->
+<div class="relative pl-6">
+<div class="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-error ring-4 ring-white"></div>
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-error">Violation Flagged</span>
+<span class="font-code-md text-[10px] text-on-surface-variant">Oct 10</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">High severity breach detected in Route 4. Blocked by <strong>PII Filtering</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="px-lg py-sm border-t border-outline-variant bg-surface-bright text-center">
+<button class="text-secondary font-label-md text-sm hover:text-primary transition-colors">View Full Audit History</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
