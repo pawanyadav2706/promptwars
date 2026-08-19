@@ -1,7 +1,11 @@
 import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { MongoClient } from 'mongodb'
 
 const port = Number(process.env.PORT || 4000)
+const frontendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const mongoUri = process.env.MONGODB_URI
 let mongoStatus = 'not configured'
 let mongoClient
@@ -192,7 +196,40 @@ function userFromEmail(email) {
   return { name, email, initials: name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase() }
 }
 
+async function serveFrontend(request, response) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    sendJson(response, 404, { error: 'Route not found' })
+    return
+  }
+
+  const requestPath = new URL(request.url, `http://${request.headers.host || 'localhost'}`).pathname
+  const relativePath = requestPath === '/' ? 'index.html' : requestPath.slice(1)
+  const requestedFile = path.resolve(frontendRoot, relativePath)
+  const isInsideFrontend = requestedFile === frontendRoot || requestedFile.startsWith(`${frontendRoot}${path.sep}`)
+
+  try {
+    const filePath = isInsideFrontend ? requestedFile : path.join(frontendRoot, 'index.html')
+    const content = await readFile(filePath)
+    const extension = path.extname(filePath)
+    const contentType = extension === '.html' ? 'text/html; charset=utf-8'
+      : extension === '.js' ? 'text/javascript; charset=utf-8'
+        : extension === '.css' ? 'text/css; charset=utf-8'
+          : extension === '.json' ? 'application/json; charset=utf-8'
+            : 'application/octet-stream'
+    response.writeHead(200, { 'Content-Type': contentType })
+    if (request.method === 'HEAD') response.end()
+    else response.end(content)
+  } catch {
+    sendJson(response, 404, { error: 'Route not found' })
+  }
+}
+
 const server = createServer((request, response) => {
+  if (request.method === 'GET' && request.url === '/') {
+    serveFrontend(request, response)
+    return
+  }
+
   if (request.method === 'GET' && request.url === '/api/health') {
     sendJson(response, 200, { status: 'operational', service: 'AI Safety Route API', mongodb: mongoStatus, timestamp: new Date().toISOString() })
     return
@@ -342,7 +379,7 @@ const server = createServer((request, response) => {
     return
   }
 
-  sendJson(response, 404, { error: 'Route not found' })
+  serveFrontend(request, response)
 })
 
 server.listen(port, async () => {
