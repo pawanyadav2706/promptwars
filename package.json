@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "server": "node --env-file=.env server/server.js",
+    "server": "node server/server.js",
     "start:server": "node --env-file=.env server/server.js",
     "seed": "node --env-file=.env server/seed.js",
     "build": "vite build",
